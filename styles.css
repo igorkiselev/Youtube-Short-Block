@@ -1,0 +1,46 @@
+/* YouTube Shorts Blocker Styles */
+
+/* Hide elements marked by the content script */
+.shorts-blocked-hidden {
+  display: none !important;
+}
+
+/* Additional CSS-based hiding when enabled */
+html.shorts-blocker-enabled {
+  /* Hide Shorts shelf on homepage */
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-reel-shelf-renderer {
+    display: none !important;
+  }
+
+  /* Hide Shorts in sidebar */
+  ytd-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) {
+    display: none !important;
+  }
+
+  /* Hide Shorts tab on channel pages */
+  yt-tab-shape[tab-title="Shorts"],
+  tp-yt-paper-tab:has([tab-title="Shorts"]) {
+    display: none !important;
+  }
+
+  /* Hide Shorts in search results and recommendations */
+  ytd-video-renderer:has(a[href*="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href*="/shorts/"]),
+  ytd-grid-video-renderer:has(a[href*="/shorts/"]),
+  ytd-compact-video-renderer:has(a[href*="/shorts/"]) {
+    display: none !important;
+  }
+
+  /* Hide Shorts overlay badge */
+  ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"] {
+    display: none !important;
+  }
+
+  /* Hide Shorts section headers */
+  ytd-rich-section-renderer:has(#title:contains("Shorts")),
+  ytd-shelf-renderer:has(a[href*="/shorts/"]) {
+    display: none !important;
+  }
+}
